@@ -1,0 +1,22 @@
+{
+  "name": "dashboard",
+  "root": "apps/dashboard",
+  "sourceRoot": "apps/dashboard/src",
+  "projectType": "application",
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "ng serve",
+        "cwd": "apps/dashboard"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "jest --config=apps/dashboard/jest.config.js",
+        "cwd": "apps/dashboard"
+      }
+    }
+  }
+}

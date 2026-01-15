@@ -1,0 +1,73 @@
+<div class="max-w-7xl mx-auto p-4 md:p-6">
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+    <h1 class="text-3xl font-bold">Your Tasks</h1>
+
+    <button
+      *ngIf="canCreateTask()"
+      (click)="openCreateForm()"
+      class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded shadow"
+    >
+      + Create Task
+    </button>
+  </div>
+
+  <!-- Search -->
+  <input
+    type="text"
+    placeholder="Search tasks by name..."
+    [(ngModel)]="searchQuery"
+    (input)="applyFilters()"
+    class="w-full mb-6 rounded border-gray-300 focus:ring-blue-500 focus:border-blue-500"
+  />
+
+  <!-- Layout -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <!-- Filters -->
+    <aside class="md:col-span-1 bg-white rounded shadow p-4">
+      <h3 class="font-semibold mb-3">Category Filters</h3>
+
+      <div *ngFor="let cat of allCategories" class="flex items-center gap-2 mb-2">
+        <input
+          type="checkbox"
+          class="rounded text-blue-600"
+          (change)="toggleFilterCategory(cat, $event)"
+        />
+        <span class="text-sm">{{ cat }}</span>
+      </div>
+    </aside>
+
+    <!-- Tasks -->
+    <section class="md:col-span-3">
+      <!-- Task Form Modal -->
+      <div *ngIf="showForm" class="mb-6">
+        <app-task-form
+          [task]="selectedTask"
+          (save)="onSave($event)"
+          (cancel)="closeForm()"
+        ></app-task-form>
+      </div>
+
+      <!-- Draggable List -->
+      <div
+        cdkDropList
+        [cdkDropListData]="filteredTasks"
+        (cdkDropListDropped)="onDrop($event)"
+        class="space-y-4"
+      >
+        <div
+          *ngFor="let task of filteredTasks"
+          cdkDrag
+          class="cursor-move"
+        >
+          <app-task-item
+            [task]="task"
+            [currentUser]="currentUser"
+            (edit)="openEditForm($event)"
+            (delete)="deleteTask($event)"
+          ></app-task-item>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

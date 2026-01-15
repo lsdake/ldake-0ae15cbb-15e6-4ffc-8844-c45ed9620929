@@ -1,0 +1,9 @@
+{
+  "name": "auth",
+  "version": "0.0.1",
+  "main": "src/index.ts",
+  "dependencies": {
+    "jsonwebtoken": "^9.0.0",
+    "bcrypt": "^5.1.0"
+  }
+}

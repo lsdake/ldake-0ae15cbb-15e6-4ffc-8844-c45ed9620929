@@ -1,0 +1,5 @@
+.env
+.env.production
+*.sqlite
+node_modules
+.angular

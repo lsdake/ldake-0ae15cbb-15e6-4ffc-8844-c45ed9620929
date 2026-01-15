@@ -1,0 +1,23 @@
+{
+  "npmScope": "ldake-test",
+  "implicitDependencies": {
+    "package.json": {
+      "dependencies": "*",
+      "devDependencies": "*"
+    }
+  },
+  "tasksRunnerOptions": {
+    "default": {
+      "runner": "nx/tasks-runners/default",
+      "options": {
+        "cacheableOperations": ["build", "test", "lint", "serve"]
+      }
+    }
+  },
+  "projects": {
+    "api": { "tags": [] },
+    "dashboard": { "tags": [] },
+    "data": { "tags": [] },
+    "auth": { "tags": [] }
+  }
+}
